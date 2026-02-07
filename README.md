@@ -1,16 +1,60 @@
-# meal_application
+# Healthy Meal Recommendation Mobile Application
 
-A new Flutter project.
+## Project Description
+This project is a Flutter mobile application that recommends healthy meals based on user information.  
+The user enters personal details (sex, age, height, weight), lifestyle information (activity level), and health restrictions (allergies and conditions).  
+The application sends the data to a FastAPI backend which calculates the daily nutritional needs (TDEE and macronutrients) and returns suitable meal recommendations from a dataset.
 
-## Getting Started
+---
 
-This project is a starting point for a Flutter application.
+## Main Features
+- User login screen with simple local validation.
+- Step-by-step data collection screens:
+    - Sex
+    - Age
+    - Height
+    - Weight
+    - Activity level
+    - Allergies
+    - Health conditions
+    - Goal
+- Daily needs calculation using backend API:
+    - Calories (TDEE)
+    - Protein, Carbs, and Fat
+- Recommended meals list displayed in the results screen.
+- Meal images loaded locally using meal ID:
+    - `assets/meals/{id}.jpg`
+- Local storage using SQLite (sqflite):
+    - Saves user profile information.
+    - Saves last generated result.
+- Offline mode:
+    - If the API is unavailable, the last saved result is loaded from SQLite.
 
-A few resources to get you started if this is your first Flutter project:
+---
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## Technologies Used
+- Flutter (Dart) – Mobile application development.
+- FastAPI (Python) – Backend API and recommendation logic.
+- SQLite (sqflite) – Local data storage.
+- Excel Dataset – Meal dataset used for recommendations.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+---
+
+## Project Structure
+```txt
+lib/
+  app/
+    routes.dart
+    theme.dart
+  services/
+    api_service.dart
+    db_service.dart
+  state/
+    form_data.dart
+  ui/
+    pages/
+    widgets/
+assets/
+  meals/
+  icons/
+"# meal_application1" 
